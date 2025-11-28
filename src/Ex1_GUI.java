@@ -1,3 +1,4 @@
+package assignments.Ex1;
 //import assignments.Ex1.sol.Ex1_Sol;
 
 /**
@@ -11,18 +12,18 @@
  * @author boaz.benmoshe
  */
 public class Ex1_GUI {
-	public static void main(String[] a) {
-		double min = -10, max=10;
+    public static void main(String[] a) {
+        double min = -10, max=10;
         int samples = 16;
-		StdDraw.setScale(min, max);
-		StdDraw.clear();
-		double[] po4 = {2,1,-0.7, -0.02,0.02};
+        StdDraw.setScale(min, max);
+        StdDraw.clear();
+        double[] po4 = {2,1,-0.7, -0.02,0.02};
         double[] po3 = Ex1.derivative(po4);
         testGUI(po3,po4, min, max, samples);
-	}
-	
-	public static void testGUI(double[] po1, double[] po2, double min, double max, int samples) {
-		int n=1000;
+    }
+
+    public static void testGUI(double[] po1, double[] po2, double min, double max, int samples) {
+        int n=1000;
         double[] x1 = {-10,-5,0,5};
         double[] x2 = {x1[0]+5,x1[1]+5,x1[2]+5,x1[3]+5};
         double[] xx = new double[x1.length];
@@ -34,59 +35,59 @@ public class Ex1_GUI {
             ps += i+") "+s.substring(0,m)+"  ";
         }
 
-		StdDraw.setPenColor(StdDraw.GRAY);
-		drawGrid(min,max);
+        StdDraw.setPenColor(StdDraw.GRAY);
+        drawGrid(min,max);
         StdDraw.setPenRadius(0.005);
-		StdDraw.setPenColor(StdDraw.BLACK);
-		drawArea(po1,po2, xx[0], 10, samples);
-		StdDraw.setPenColor(StdDraw.BLUE);
-		drawPoly(po1, min, max,n);
+        StdDraw.setPenColor(StdDraw.BLACK);
+        drawArea(po1,po2, xx[0], 10, samples);
+        StdDraw.setPenColor(StdDraw.BLUE);
+        drawPoly(po1, min, max,n);
         drawInfo(po2,0,8);
-		StdDraw.setPenColor(StdDraw.GREEN);
-		drawPoly(po2, min, max,n);
-		drawInfo(po1,0,7);
+        StdDraw.setPenColor(StdDraw.GREEN);
+        drawPoly(po2, min, max,n);
+        drawInfo(po1,0,7);
 
         StdDraw.setPenColor(StdDraw.BLACK);
-		double area = Ex1.area(po1, po2, xx[0], 6, samples);
+        double area = Ex1.area(po1, po2, xx[0], 6, samples);
         StdDraw.text(0,-8,"xx: "+ps);
-		StdDraw.text(0,-9,"Area:  "+area+",  "+samples+" samples");
-	}
-	public static void drawPoly(double[] poly, double x1, double x2, int numberOfElements) {
-		double x0=x1;
-		double y0 = Ex1.f(poly, x0);
-		double delta = (x2-x1)/numberOfElements;
-		for(double x = x1+delta;x<=x2;x+=delta) {
-			double y1 = Ex1.f(poly, x);
-			StdDraw.line(x0, y0, x, y1);
-			x0=x;
-			y0 = y1;
-		} 
-	} 
-	public static void drawArea(double[] p1, double[] p2, double x1, double x2, int numberOfElements) {
-		double x0=x1;
-		double y01 = Ex1.f(p1, x0);
-		double y02 = Ex1.f(p2, x0);
-		double delta = (x2-x1)/numberOfElements;
-		for(double x = x1+delta;x<=x2;x+=delta) {
-			double y11 = Ex1.f(p1, x);
-			double y12 = Ex1.f(p2, x);
-			double[] xx = {x0,x,x,x0};
-			double[] yy = {y01,y11,y12,y02};
-			StdDraw.setPenColor(StdDraw.ORANGE);
-			StdDraw.filledPolygon(xx, yy);
-			StdDraw.setPenColor(StdDraw.BLACK);
-			StdDraw.polygon(xx, yy);
-			x0=x;
-			y01 = y11;
-			y02=y12;
-		} 
-	} 
-	public static void drawInfo(double[] poly, double x, double y) {
-		String s = Ex1.poly(poly);
-		StdDraw.text(x,y,s);
-	}
-	public static void drawGrid(double min, double max) {
-		StdDraw.line(0,min,0,max);
-		StdDraw.line(min,0,max,0);
-	}
+        StdDraw.text(0,-9,"Area:  "+area+",  "+samples+" samples");
+    }
+    public static void drawPoly(double[] poly, double x1, double x2, int numberOfElements) {
+        double x0=x1;
+        double y0 = Ex1.f(poly, x0);
+        double delta = (x2-x1)/numberOfElements;
+        for(double x = x1+delta;x<=x2;x+=delta) {
+            double y1 = Ex1.f(poly, x);
+            StdDraw.line(x0, y0, x, y1);
+            x0=x;
+            y0 = y1;
+        }
+    }
+    public static void drawArea(double[] p1, double[] p2, double x1, double x2, int numberOfElements) {
+        double x0=x1;
+        double y01 = Ex1.f(p1, x0);
+        double y02 = Ex1.f(p2, x0);
+        double delta = (x2-x1)/numberOfElements;
+        for(double x = x1+delta;x<=x2;x+=delta) {
+            double y11 = Ex1.f(p1, x);
+            double y12 = Ex1.f(p2, x);
+            double[] xx = {x0,x,x,x0};
+            double[] yy = {y01,y11,y12,y02};
+            StdDraw.setPenColor(StdDraw.ORANGE);
+            StdDraw.filledPolygon(xx, yy);
+            StdDraw.setPenColor(StdDraw.BLACK);
+            StdDraw.polygon(xx, yy);
+            x0=x;
+            y01 = y11;
+            y02=y12;
+        }
+    }
+    public static void drawInfo(double[] poly, double x, double y) {
+        String s = Ex1.poly(poly);
+        StdDraw.text(x,y,s);
+    }
+    public static void drawGrid(double min, double max) {
+        StdDraw.line(0,min,0,max);
+        StdDraw.line(min,0,max,0);
+    }
 }
